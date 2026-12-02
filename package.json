@@ -1,0 +1,28 @@
+{
+  "name": "pelican-back-on-the-road",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "鹈鹕再上路 · The Pelican, Back on the Road — a hand-painted coastal parkour drawn entirely in code. Web, Windows and WeChat mini-game.",
+  "license": "MIT",
+  "author": "hhxpoint",
+  "homepage": "https://hhxpoint.github.io/pelican-back-on-the-road/",
+  "scripts": {
+    "dev": "node tools/serve.mjs . 5392",
+    "build": "node tools/build-web.mjs",
+    "build:wechat": "node tools/build-wechat.mjs",
+    "build:desktop": "node tools/build-desktop.mjs",
+    "release": "node tools/build-release.mjs",
+    "test": "node --test tests/",
+    "test:wechat": "node tools/test-wechat.mjs",
+    "shot": "node tools/shot.mjs",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "playwright-core": "1.65.1"
+  }
+}
