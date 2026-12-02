@@ -25,7 +25,8 @@
 - 7 项核心测试全通过；5 个种子的 autopilot 长跑通过。
 - 浏览器 smoke 通过：开局、跳跃、暂停/恢复、结算、重开、重排。
 - 微信 bundle 通过 Skia mock 的启动/渲染/输入测试。
-- 桌面包已生成；本构建环境没有可交互桌面，无法完成窗口视觉验收（见 QA.md）。
+- 桌面客户端已在真实窗口运行：原生 `PelicanRoad.exe` 启动器 → Electron 窗口；窗口标题、bake、ready-to-show 与画面均验证。中文用户名环境下使用便携 ASCII `PelicanRoadData` 路径。
+- 微信开发者工具以“小程序模式”打开时提示缺 app.json；需要在开发者工具里新建/导入为 **小游戏**，不是小程序（见 BUILD.md / QA.md）。
 
 ## 下一版候选
 

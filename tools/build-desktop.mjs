@@ -58,7 +58,25 @@ fs.writeFileSync(
   JSON.stringify({ name: 'pelican-road', productName: '鹈鹕再上路', version: pkg.version, main: 'main.cjs', description: '鹈鹕再上路 · The Pelican, Back on the Road', author: 'hhxpoint', license: 'MIT' }, null, 2),
 );
 for (const n of fs.readdirSync(out)) {
-  if (n === 'electron.exe') fs.renameSync(path.join(out, n), path.join(out, exeName));
+  if (n === 'electron.exe') fs.renameSync(path.join(out, n), path.join(out, 'PelicanRoadCore.exe'));
+}
+// A tiny native launcher gives the player one obvious PelicanRoad.exe to
+// double-click while still passing --no-sandbox to the Chromium runtime.
+const csc = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
+if (fs.existsSync(csc)) {
+  execFileSync(csc, [
+    '/nologo',
+    '/target:winexe',
+    '/optimize+',
+    '/r:System.Windows.Forms.dll',
+    `/out:${path.join(out, exeName)}`,
+    path.join(root, 'desktop', 'launcher.cs'),
+  ], { stdio: 'inherit' });
+} else {
+  // Fallback for a machine without the framework compiler: keep a launchable
+  // core and the .cmd beside it.
+  fs.copyFileSync(path.join(out, 'PelicanRoadCore.exe'), path.join(out, exeName));
+  console.log('desktop: csc not found; exe is the core runtime (use Play-Pelican.cmd for --no-sandbox)');
 }
 let total = 0;
 const walk = (d) => {

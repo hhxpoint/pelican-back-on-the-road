@@ -12,6 +12,22 @@ try {
   /* noop */
 }
 
+// Electron 33 crashes very early if its profile lives under a non-ASCII user
+// name (common on Chinese Windows). Keep the portable profile beside the app,
+// where the path is ASCII, and fall back to temp if the folder is read-only.
+try {
+  const exeDir = path.dirname(app.getPath('exe'));
+  const portableData = path.join(exeDir, 'PelicanRoadData');
+  fs.mkdirSync(portableData, { recursive: true });
+  app.setPath('userData', portableData);
+} catch {
+  try {
+    app.setPath('userData', path.join(app.getPath('temp'), 'PelicanRoadData'));
+  } catch {
+    /* noop */
+  }
+}
+
 // The painted game is light enough without a compositor; disabling hardware
 // acceleration keeps old Windows drivers and remote sessions from crashing.
 app.commandLine.appendSwitch('no-sandbox');
@@ -49,7 +65,7 @@ function createWindow() {
     backgroundColor: '#0d121b',
     title: '鹈鹕再上路 · The Pelican, Back on the Road',
     autoHideMenuBar: true,
-    show: false,
+    show: true,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

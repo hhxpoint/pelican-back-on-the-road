@@ -2,8 +2,8 @@
 Windows portable client
 
 Run:
-  Play-Pelican.cmd     <- recommended on older Windows / remote desktops
-  PelicanRoad.exe      <- direct launch
+  PelicanRoad.exe      <- recommended (native launcher; starts the game)
+  Play-Pelican.cmd     <- fallback; same launcher behavior for old systems
 
 The game is fully offline. It stores best distances, run totals and settings in
 the local Electron profile. F11 toggles fullscreen. The same build is on the web

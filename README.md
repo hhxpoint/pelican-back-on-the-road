@@ -15,6 +15,8 @@
 |---|---|---|
 | ![run](docs/screenshots/run.png) | ![sunset](docs/screenshots/sunset.png) | ![postcard](docs/screenshots/postcard.png) |
 
+![Windows 客户端在真实窗口运行](docs/screenshots/desktop.png)
+
 ## 玩什么
 
 - **一条会呼吸的海岸公路**：基础操作是跳跃、二次振翅、俯冲和按住滑翔；路、海、云和风一起构成节奏。
@@ -45,6 +47,8 @@
 | Web | 静态站，可安装 PWA，离线可玩 | `npm run build` → `dist/` |
 | Windows | Electron 33 便携客户端，完全离线 | `npm run build:desktop` → `release/pelican-road-win32-x64/` |
 | 微信小游戏 | 单文件 `game.js` + `game.json`，横屏 | `npm run build:wechat` → `release/wechat/` |
+
+桌面客户端已在本机真实窗口运行过（窗口标题、bake、ready-to-show、画面截图见 [docs/screenshots/desktop.png](docs/screenshots/desktop.png)）。直接双击 `PelicanRoad.exe` 即可；它是一枚很小的原生启动器，会把 `--no-sandbox` 传给 `PelicanRoadCore.exe`，以兼容旧驱动和无交互桌面。
 
 网页、桌面和微信使用**同一份**核心、渲染器和 UI。平台差异只在 `src/platform/`：
 

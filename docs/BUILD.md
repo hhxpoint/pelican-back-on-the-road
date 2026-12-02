@@ -39,7 +39,7 @@ npm run build:wechat   # release/wechat/
 node tools/test-wechat.mjs
 ```
 
-微信开发者工具 → 导入项目 → 目录选 `release/wechat` → 项目类型 **小游戏** → AppID 可用测试号。`game.json` 已配置横屏；`project.config.json` 使用 `touristappid`，正式发布时换成自己的 AppID。
+微信开发者工具 → **新建项目 → 小游戏**（不要用“导入小程序”或直接 CLI `open`，IDE 会把目录误判为小程序并提示缺 `app.json`）→ 目录选 `release/wechat` → AppID 用测试号。`game.json` 已配置横屏；`project.config.json` 使用 `touristappid`，正式发布时换成自己的 AppID。
 
 包体约 153KB（单 `game.js`，无分包、无网络资源），远低于主包限制。
 
@@ -55,16 +55,18 @@ npm run build:desktop  # release/pelican-road-win32-x64/
 
 ```
 release/pelican-road-win32-x64/
-  PelicanRoad.exe
-  Play-Pelican.cmd      # 推荐入口；额外 --no-sandbox，兼容旧驱动/远程桌面
+  PelicanRoad.exe        # 原生启动器，双击这个
+  PelicanRoadCore.exe    # Electron 运行时（由启动器带 --no-sandbox 启动）
+  Play-Pelican.cmd       # 备用启动方式
   README.txt
+  PelicanRoadData/       # 首次启动后生成的本机存档/窗口状态
   resources/app/
     main.cjs
     package.json
-    dist/               # 与网站完全相同的构建
+    dist/                # 与网站完全相同的构建
 ```
 
-启动器会写 `resources/app/boot.log`，用于定位“窗口没有出现”的情况。F11 切换全屏；不联网；成绩存在 Electron 的用户目录。
+启动器会写 `resources/app/boot.log`，用于定位“窗口没有出现”的情况。F11 切换全屏；不联网。桌面端把 `userData` 放在便携目录下的 ASCII 路径，避开中文用户名导致的 Electron 启动崩溃。首次启动会花几秒烘焙海岸，窗口会先显示加载画面。
 
 ## 一键 release
 

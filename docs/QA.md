@@ -16,7 +16,9 @@
 | 微信 bundle 无 DOM、可启动、可 bake、可输入 | `node tools/test-wechat.mjs` | 通过 |
 | 1280×720 / 1000×700 视口重排 | 浏览器 smoke | 通过 |
 | Web/WeChat/Desktop 构建 | `npm run build`, `build:wechat`, `build:desktop` | 通过 |
-| 桌面成品启动脚本/资源 | 打包启动日志 | `boot.log` 写入；主进程进入启动流程 |
+| 桌面真实窗口 | 启动 `release/pelican-road-win32-x64/PelicanRoad.exe` | 通过：`app.ready` → `createWindow` → `ready-to-show`，窗口标题“鹈鹕再上路 · The Pelican, Back on the Road”，画面见 `docs/screenshots/desktop.png` |
+| 桌面 launcher | 双击（不带命令行参数） | 通过；5KB 原生启动器把 `--no-sandbox` 传给 `PelicanRoadCore.exe` |
+| 微信项目导入模式 | DevTools CLI `open` | 工具以“小程序模式”打开（需要手动新建/导入为小游戏）；bundle 本身已由 mock 跑通 |
 
 ## 实测帧/绘制
 
@@ -30,8 +32,8 @@
 
 ## 已知限制（诚实记录）
 
-1. **桌面客户端在本构建环境无法弹窗。** 当前 Windows 会话不是交互式桌面；Electron 主进程能写入 `boot.log`，但 `app.whenReady()` 不会完成，因此没有窗口句柄。这是会话/显示环境限制，不是业务代码异常。产物包含 `Play-Pelican.cmd` 与 `README.txt`，需要在真实桌面双击测试。发布说明会明确这一点，不宣称“已在真机桌面完成视觉验收”。
-2. **微信真机/开发者工具尚未完成一次自动化上传。** 开发者工具的 CLI 在本环境已启动但端口连接超时；我们用真实 WeChat bundle + Skia mock 跑过启动、帧循环和触摸。正式发布前应在开发者工具里导入 `release/wechat/`，确认横屏、真机音量和前后台切换。
+1. **桌面客户端已在真实窗口运行，但建议从 `PelicanRoad.exe` 启动。** 在中文用户名/远程桌面下，直接把 Electron 核心改名为 exe、且不传 `--no-sandbox` 会触发 Chromium 启动崩溃；我们因此改成“原生启动器 + `PelicanRoadCore.exe`”，并把 userData 指到便携目录的 ASCII 路径。已看到窗口与标题，但尚未做 8 小时连续桌面浸泡测试。
+2. **微信真机/开发者工具还没有完成一次正确的“小游戏模式”编译。** DevTools CLI `open` 会把它当成小程序打开（提示缺 `app.json`），这是工具的项目模式选择，不是 bundle 缺文件。正确路径是新建/导入项目时选择 **小游戏**；正式发布前必须在开发者工具里做一次横屏、触摸、前后台和分享验收。我们用真实 bundle + Skia mock 跑过启动、帧循环与触摸。
 3. **声音只做了合成图与运行验证，未做听感母带。** 没有音频文件可检查；需要真实设备听一遍，特别是低端手机的小扬声器。
 4. **画风是“致敬 + 重写”，不是原片复刻。** 原片仓库未附许可；本作没有复制其代码/素材，视觉母题与叙事关系见 `CREDITS.md`。
 5. **桌面包约 268MB（Electron 运行时压缩前）**；这是便携客户端的成本。web/微信极小。
