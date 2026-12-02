@@ -241,6 +241,11 @@ export class UI {
       case 'near_miss':
         if (this.game.r.nearMisses % 3 === 0) this.toasts.push({ text: '擦身而过', sub: '顺风 +', ttl: 1.4, life: 1.4, style: 'small' });
         break;
+      case 'pause':
+        this.bigCard = null;
+        this.toasts.length = 0;
+        this.pressed = null;
+        break;
       default:
         break;
     }
@@ -426,7 +431,7 @@ export class UI {
   }
 
   _button(id, x, y, w, h, label, sub, state, style = 'paper') {
-    this.buttons.push({ id, x, y, w, h, label, sub, state, style, press: 0 });
+    this.buttons.push({ id, x, y, w, h, label, sub, state, style, press: 0, dark: state === 'pause' || state === 'over' });
   }
 
   _drawButtons(ctx, game, pal) {
@@ -436,15 +441,15 @@ export class UI {
       ctx.save();
       const dy = down ? 2 : 0;
       if (b.style === 'icon') {
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = down ? rgba(pal.ink, 0.1) : rgba(pal.cream, 0.14);
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = down ? rgba(pal.uiInk, 0.12) : b.dark ? rgba(pal.uiInk, 0.05) : rgba(pal.cream, 0.14);
         roundRect(ctx, b.x, b.y, b.w, b.h, b.w / 2);
         ctx.fill();
-        ctx.strokeStyle = rgba(pal.cream, 0.38);
+        ctx.strokeStyle = b.dark ? rgba(pal.uiInk, 0.3) : rgba(pal.cream, 0.38);
         ctx.lineWidth = 1;
         roundRect(ctx, b.x, b.y, b.w, b.h, b.w / 2);
         ctx.stroke();
-        this._icon(ctx, b.id, b.x + b.w / 2, b.y + b.h / 2, b.w * 0.34, pal);
+        this._icon(ctx, b.id, b.x + b.w / 2, b.y + b.h / 2, b.w * 0.34, pal, b.dark ? pal.uiInk : pal.cream);
       } else {
         const big = b.h >= 72;
         card(ctx, b.x, b.y + dy, b.w, b.h, { fill: b.id === 'start' || b.id === 'restart' ? '#f5e4bf' : 'rgba(244,229,199,.9)', rot: b.id === 'start' ? -0.01 : 0, shadow: 12, r: 3 });
@@ -455,11 +460,11 @@ export class UI {
     }
   }
 
-  _icon(ctx, id, x, y, s, pal) {
+  _icon(ctx, id, x, y, s, pal, color) {
     ctx.save();
     ctx.translate(x, y);
-    ctx.strokeStyle = pal.cream;
-    ctx.fillStyle = pal.cream;
+    ctx.strokeStyle = color || pal.cream;
+    ctx.fillStyle = color || pal.cream;
     ctx.lineWidth = 1.7;
     if (id === 'sound') {
       ctx.beginPath();
