@@ -1,0 +1,18 @@
+{
+  "name": "鹈鹕再上路 · The Pelican, Back on the Road",
+  "short_name": "鹈鹕再上路",
+  "description": "一部可玩的手绘海岸跑酷，全部由代码画出。",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d121b",
+  "theme_color": "#233345",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
